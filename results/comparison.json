@@ -1,0 +1,67 @@
+[
+  {
+    "experiment": "baseline",
+    "iterations": 101,
+    "change": "Без изменений",
+    "command": "python3 train.py --exp_name baseline --save_interval 25",
+    "checkpoint": "logs/baseline/model_100.pt",
+    "mean_reward": 295.4,
+    "seconds": 204.06,
+    "sr": "0/10",
+    "grasps": 0,
+    "eval_reward": 223.34,
+    "mean_distance_m": 0.3748
+  },
+  {
+    "experiment": "max_iters_50",
+    "iterations": 51,
+    "change": "Масштаб: 101 → 51 итерация",
+    "command": "python3 train.py --exp_name max_iters_50 --num_envs 64 --max_iters 51",
+    "checkpoint": "logs/max_iters_50/model_50.pt",
+    "mean_reward": 261.92,
+    "seconds": 93.38,
+    "sr": "0/10",
+    "grasps": 0,
+    "eval_reward": 232.93,
+    "mean_distance_m": 0.368
+  },
+  {
+    "experiment": "box_target_strong",
+    "iterations": 101,
+    "change": "env_cfg.reward_config.scales.box_target = 40.0",
+    "command": "python3 train.py --exp_name box_target_strong --num_envs 64 --max_iters 101 --reward_key box_target --reward_value 40",
+    "checkpoint": "logs/box_target_strong/model_100.pt",
+    "mean_reward": 367.23,
+    "seconds": 142.17,
+    "sr": "0/10",
+    "grasps": 0,
+    "eval_reward": 331.62,
+    "mean_distance_m": 0.3781
+  },
+  {
+    "experiment": "qpos_strong",
+    "iterations": 101,
+    "change": "env_cfg.reward_config.scales.robot_target_qpos = 30.0",
+    "command": "python3 train.py --exp_name qpos_strong --num_envs 64 --max_iters 101 --reward_key robot_target_qpos --reward_value 30",
+    "checkpoint": "logs/qpos_strong/model_100.pt",
+    "mean_reward": 3820.58,
+    "seconds": 135.69,
+    "sr": "0/10",
+    "grasps": 0,
+    "eval_reward": 114.2,
+    "mean_distance_m": 0.368
+  },
+  {
+    "experiment": "lr_3e_4",
+    "iterations": 101,
+    "change": "cfg_dict[\"algorithm\"][\"learning_rate\"] = 0.0003",
+    "command": "python3 train.py --exp_name lr_3e_4 --num_envs 64 --max_iters 101 --learning_rate 0.0003",
+    "checkpoint": "logs/lr_3e_4/model_100.pt",
+    "mean_reward": 290.97,
+    "seconds": 102.03,
+    "sr": "0/10",
+    "grasps": 0,
+    "eval_reward": 297.28,
+    "mean_distance_m": 0.3969
+  }
+]

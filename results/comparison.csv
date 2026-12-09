@@ -1,0 +1,6 @@
+﻿experiment,iterations,change,command,checkpoint,mean_reward,seconds,sr,grasps,eval_reward,mean_distance_m
+baseline,101,Без изменений,python3 train.py --exp_name baseline --save_interval 25,logs/baseline/model_100.pt,295.4,204.06,0/10,0,223.34,0.3748
+max_iters_50,51,Масштаб: 101 → 51 итерация,python3 train.py --exp_name max_iters_50 --num_envs 64 --max_iters 51,logs/max_iters_50/model_50.pt,261.92,93.38,0/10,0,232.93,0.368
+box_target_strong,101,env_cfg.reward_config.scales.box_target = 40.0,python3 train.py --exp_name box_target_strong --num_envs 64 --max_iters 101 --reward_key box_target --reward_value 40,logs/box_target_strong/model_100.pt,367.23,142.17,0/10,0,331.62,0.3781
+qpos_strong,101,env_cfg.reward_config.scales.robot_target_qpos = 30.0,python3 train.py --exp_name qpos_strong --num_envs 64 --max_iters 101 --reward_key robot_target_qpos --reward_value 30,logs/qpos_strong/model_100.pt,3820.58,135.69,0/10,0,114.2,0.368
+lr_3e_4,101,"cfg_dict[""algorithm""][""learning_rate""] = 0.0003",python3 train.py --exp_name lr_3e_4 --num_envs 64 --max_iters 101 --learning_rate 0.0003,logs/lr_3e_4/model_100.pt,290.97,102.03,0/10,0,297.28,0.3969
